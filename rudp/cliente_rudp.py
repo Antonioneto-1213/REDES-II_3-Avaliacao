@@ -11,7 +11,7 @@ HOST = '10.0.0.2'
 PORT = 5002
 BUFFER = 1024  
 TIMEOUT = 2    
-AUTH = hashlib.sha256(("MATRICULA" + "NOME").encode()).hexdigest()
+AUTH = X_CUSTOM_AUTH
 HEADER_SIZE = 4 + 1 + 64 + 32
 
 def calcular_checksum(dados):

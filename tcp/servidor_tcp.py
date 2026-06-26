@@ -17,7 +17,6 @@ def iniciar_servidor():
         with conn:
             print(f"[TCP] Conectado: {addr}")
 
-            
             header = conn.recv(BUFFER).decode()
             conn.send(b"AUTH_OK")
 

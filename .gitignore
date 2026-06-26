@@ -1,0 +1,4 @@
+web/*.bin  
+logs/  
+__pycache__/  
+*.pyc 

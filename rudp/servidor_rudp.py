@@ -10,7 +10,7 @@ import socket, hashlib, struct, time
 HOST = '0.0.0.0'
 PORT = 5002
 BUFFER = 4096
-AUTH = hashlib.sha256(("MATRICULA" + "NOME").encode()).hexdigest()
+AUTH = X_CUSTOM_AUTH
 
 
 HEADER_SIZE = 4 + 1 + 64 + 32  
@@ -86,7 +86,7 @@ def iniciar_servidor():
                 with open(f"recebido_{nome_arquivo}", 'wb') as f:
                     f.write(arquivo_dados)
                 print(f"[R-UDP] Concluído: {total} bytes em {duracao:.4f}s | {throughput/1024:.2f} KB/s")
-                cenario = "C"
+                cenario = input("Cenário (A, B ou C): ").upper()
                 with open(f"logs/rudp_cenario{cenario}.log", "a") as log:
                     log.write(f"{duracao:.6f},{total},{throughput:.2f}\n")
                 ack = montar_pacote(seq, 1, b"FIM_OK")

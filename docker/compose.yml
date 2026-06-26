@@ -1,8 +1,22 @@
 services:
+  dns:
+    build:
+      context: ..
+      dockerfile: dockerfile
+    container_name: dns
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_teste:
+        ipv4_address: 10.0.0.4
+    command: python3 /app/dns/dns_server.py
+    volumes:
+      - ../logs:/app/logs
+
   servidor:
     build:
       context: ..
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     container_name: servidor
     cap_add:
       - NET_ADMIN
@@ -17,7 +31,7 @@ services:
   cliente:
     build:
       context: ..
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     container_name: cliente
     cap_add:
       - NET_ADMIN
